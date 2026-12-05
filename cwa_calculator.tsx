@@ -67,6 +67,23 @@ const DEFAULT_CLASSIFICATIONS = [
   { label: 'Pass', min: 45.0 }
 ];
 
+const getClassificationBadgeClasses = (label) => {
+  const normalizedLabel = label.toLowerCase();
+  if (normalizedLabel.includes('first class')) {
+    return 'bg-emerald-100 text-emerald-900 border-emerald-300';
+  }
+  if (normalizedLabel.includes('second class') && normalizedLabel.includes('upper')) {
+    return 'bg-blue-100 text-blue-900 border-blue-300';
+  }
+  if (normalizedLabel.includes('second class') && normalizedLabel.includes('lower')) {
+    return 'bg-amber-100 text-amber-900 border-amber-300';
+  }
+  if (normalizedLabel.includes('third')) {
+    return 'bg-orange-100 text-orange-900 border-orange-300';
+  }
+  return 'bg-slate-100 text-slate-800 border-slate-300';
+};
+
 // ============================================================================
 // 2. CORE MATHEMATICAL ENGINE (PURE, FULL-PRECISION FUNCTIONS)
 // ============================================================================
@@ -1894,7 +1911,18 @@ export default function App() {
                 {cumulativeMetrics.latestTrendDelta.toFixed(2)}
               </span>
             )}
-        </div>
+          </div>
+          {matchedClassification && (
+            <div className="mt-1">
+              <span
+                className={`inline-flex items-center rounded-full border px-2 py-0.5 text-xs font-semibold ${getClassificationBadgeClasses(
+                  matchedClassification.label
+                )}`}
+              >
+                {matchedClassification.label}
+              </span>
+            </div>
+          )}
         </div>
 
         {/* Navigation Links */}
@@ -2023,14 +2051,12 @@ export default function App() {
                       Student Academic Dashboard
                     </div>
                     <h1 className="text-2xl sm:text-3xl font-bold tracking-tight leading-tight text-white">
-                      Welcome back, Scholar
+                      {semesters.length === 0 ? 'Welcome' : 'Welcome back'}
                     </h1>
                     <p className="mt-1.5 text-sm sm:text-base text-slate-200 max-w-2xl">
-                      {cumulativeMetrics.completedSemestersCount > 0
-                        ? `You have completed ${cumulativeMetrics.completedSemestersCount} semester(s) totaling ${cumulativeMetrics.cumulativeCredits} credit hours with a Cumulative CWA of ${formatCWA(
-                            cumulativeMetrics.cumulativeCwa
-                          )}.`
-                        : 'Start by calculating your current semester courses or load a sample academic transcript to explore analytics.'}
+                      {semesters.length > 0
+                        ? `You have completed ${cumulativeMetrics.completedSemestersCount} semester(s) totaling ${cumulativeMetrics.cumulativeCredits} credit hours.`
+                        : 'Start by calculating a semester or loading the sample transcript.'}
                     </p>
                   </div>
 
@@ -2098,24 +2124,28 @@ export default function App() {
                 {/* 1. Prominent Cumulative CWA Card */}
                 <div className="sm:col-span-2 bg-white rounded-2xl p-6 border-2 border-[#082052]/20 shadow-xs flex flex-col justify-between">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold uppercase tracking-wider text-[#082052]">
-                      1. Current Cumulative CWA
+                    <span className="text-xs font-bold uppercase tracking-wide text-[#082052]">
+                      Current Cumulative CWA
                     </span>
-                    {matchedClassification && (
-                      <span className="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-900 border border-amber-300">
-                        {matchedClassification.label}
-                      </span>
-                    )}
                   </div>
-                  <div className="mt-3 flex items-baseline gap-3">
+                  <div className="mt-3 flex flex-wrap items-baseline gap-x-3 gap-y-1">
                     <span className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#082052] tabular-nums">
                       {cumulativeMetrics.cumulativeCwa !== null
                         ? formatCWA(cumulativeMetrics.cumulativeCwa)
                         : '0.00'}
                     </span>
                     <span className="text-sm font-medium text-slate-500">/ 100.00</span>
+                    {matchedClassification && (
+                      <span
+                        className={`inline-flex items-center rounded-full border px-2.5 py-1 text-xs font-semibold whitespace-nowrap ${getClassificationBadgeClasses(
+                          matchedClassification.label
+                        )}`}
+                      >
+                        {matchedClassification.label}
+                      </span>
+                    )}
                   </div>
-                  <p className="mt-3 text-xs text-slate-500 tabular-nums">
+                  <p className="mt-3 text-xs text-slate-600 tabular-nums">
                     Total Weighted Points: {cumulativeMetrics.cumulativeWeightedMarks.toFixed(2)} ÷{' '}
                     {cumulativeMetrics.cumulativeCredits} Credits
                   </p>
@@ -2123,8 +2153,8 @@ export default function App() {
 
                 {/* 2. Most Recent Semester CWA */}
                 <div className="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs flex flex-col justify-between">
-                  <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
-                    2. Most Recent Semester
+                  <span className="text-xs font-bold uppercase tracking-wide text-slate-500">
+                    Most Recent Semester
                   </span>
                   <div className="mt-2">
                     <span className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#082052] tabular-nums">
@@ -2132,7 +2162,7 @@ export default function App() {
                         ? formatCWA(cumulativeMetrics.mostRecentSemester.metrics.cwa)
                         : '—'}
                     </span>
-                    <p className="mt-1 text-xs font-medium text-slate-500 truncate">
+                    <p className="mt-1 text-xs font-medium text-slate-600 truncate">
                       {cumulativeMetrics.mostRecentSemester
                         ? cumulativeMetrics.mostRecentSemester.name
                         : 'No semester saved yet'}
@@ -2142,14 +2172,14 @@ export default function App() {
 
                 {/* 3. Total Credit Hours Completed */}
                 <div className="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs flex flex-col justify-between">
-                  <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
-                    3. Credit Hours Completed
+                  <span className="text-xs font-bold uppercase tracking-wide text-slate-500">
+                    Credit Hours Completed
                   </span>
                   <div className="mt-2">
                     <span className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#082052] tabular-nums">
                       {cumulativeMetrics.cumulativeCredits}
                     </span>
-                    <p className="mt-1 text-xs font-medium text-slate-500 tabular-nums">
+                    <p className="mt-1 text-xs font-medium text-slate-600 tabular-nums">
                       Across {cumulativeMetrics.totalValidCourses} courses
                     </p>
                   </div>
@@ -2157,14 +2187,14 @@ export default function App() {
 
                 {/* 4. Semesters Completed */}
                 <div className="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs flex flex-col justify-between">
-                  <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
-                    4. Semesters Completed
+                  <span className="text-xs font-bold uppercase tracking-wide text-slate-500">
+                    Semesters Completed
                   </span>
                   <div className="mt-2">
                     <span className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#082052] tabular-nums">
                       {cumulativeMetrics.completedSemestersCount}
                     </span>
-                    <p className="mt-1 text-xs font-medium text-slate-500">
+                    <p className="mt-1 text-xs font-medium text-slate-600">
                       Recorded academic terms
                     </p>
                   </div>
@@ -2172,47 +2202,54 @@ export default function App() {
 
                 {/* 5. Academic Performance Trend */}
                 <div className="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs flex flex-col justify-between">
-                  <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
-                    5. Performance Trend
+                  <span className="text-xs font-bold uppercase tracking-wide text-slate-500">
+                    Performance Trend
                   </span>
                   <div className="mt-2">
                     {cumulativeMetrics.latestTrendDelta === null ? (
                       <>
-                        <span className="text-xl sm:text-2xl font-bold tracking-tight tabular-nums text-slate-700 flex items-center gap-1.5">
-                          <Minus className="w-5 h-5 text-slate-400" />
-                          Baseline
+                        <span className="inline-flex max-w-full items-center gap-1.5 whitespace-nowrap rounded-full border border-slate-300 bg-slate-100 px-3 py-1.5 text-sm font-bold text-slate-800">
+                          <Minus className="h-4 w-4 shrink-0 text-slate-600" />
+                          <span className="text-xs font-semibold">Baseline</span>
                         </span>
-                        <p className="mt-1 text-xs text-slate-500">
+                        <p className="mt-1 text-xs text-slate-600">
                           Add 2+ semesters to track delta
                         </p>
                       </>
                     ) : cumulativeMetrics.latestTrendDelta > 0.005 ? (
                       <>
-                        <span className="text-xl sm:text-2xl font-bold tracking-tight tabular-nums text-emerald-600 flex items-center gap-1">
-                          <ArrowUpRight className="w-6 h-6" />
-                          Improving (+{cumulativeMetrics.latestTrendDelta.toFixed(2)})
+                        <span className="inline-flex max-w-full items-center gap-1.5 whitespace-nowrap rounded-full border border-emerald-300 bg-emerald-100 px-3 py-1.5 text-sm font-bold text-emerald-900">
+                          <ArrowUpRight className="h-4 w-4 shrink-0" />
+                          <span className="tabular-nums">
+                            +{cumulativeMetrics.latestTrendDelta.toFixed(2)}
+                          </span>
+                          <span className="text-xs font-semibold">Improving</span>
                         </span>
-                        <p className="mt-1 text-xs text-slate-500">
+                        <p className="mt-1 text-xs text-slate-600">
                           Up vs. previous semester
                         </p>
                       </>
                     ) : cumulativeMetrics.latestTrendDelta < -0.005 ? (
                       <>
-                        <span className="text-xl sm:text-2xl font-bold tracking-tight tabular-nums text-rose-600 flex items-center gap-1">
-                          <ArrowDownRight className="w-6 h-6" />
-                          Declining ({cumulativeMetrics.latestTrendDelta.toFixed(2)})
+                        <span className="inline-flex max-w-full items-center gap-1.5 whitespace-nowrap rounded-full border border-rose-300 bg-rose-100 px-3 py-1.5 text-sm font-bold text-rose-900">
+                          <ArrowDownRight className="h-4 w-4 shrink-0" />
+                          <span className="tabular-nums">
+                            {cumulativeMetrics.latestTrendDelta.toFixed(2)}
+                          </span>
+                          <span className="text-xs font-semibold">Declining</span>
                         </span>
-                        <p className="mt-1 text-xs text-slate-500">
+                        <p className="mt-1 text-xs text-slate-600">
                           Down vs. previous semester
                         </p>
                       </>
                     ) : (
                       <>
-                        <span className="text-xl sm:text-2xl font-bold tracking-tight tabular-nums text-sky-600 flex items-center gap-1">
-                          <Minus className="w-6 h-6" />
-                          Steady (0.00)
+                        <span className="inline-flex max-w-full items-center gap-1.5 whitespace-nowrap rounded-full border border-slate-300 bg-slate-100 px-3 py-1.5 text-sm font-bold text-slate-800">
+                          <Minus className="h-4 w-4 shrink-0 text-slate-600" />
+                          <span className="tabular-nums">0.00</span>
+                          <span className="text-xs font-semibold">Steady</span>
                         </span>
-                        <p className="mt-1 text-xs text-slate-500">
+                        <p className="mt-1 text-xs text-slate-600">
                           Unchanged vs. previous semester
                         </p>
                       </>
@@ -2222,8 +2259,8 @@ export default function App() {
 
                 {/* 6. Highest Semester CWA */}
                 <div className="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs flex flex-col justify-between">
-                  <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
-                    6. Highest Semester CWA
+                  <span className="text-xs font-bold uppercase tracking-wide text-slate-500">
+                    Highest Semester CWA
                   </span>
                   <div className="mt-2">
                     <span className="text-3xl sm:text-4xl font-extrabold tracking-tight text-emerald-700 tabular-nums">
@@ -2231,7 +2268,7 @@ export default function App() {
                         ? formatCWA(cumulativeMetrics.highestSemester.metrics.cwa)
                         : '—'}
                     </span>
-                    <p className="mt-1 text-xs font-medium text-slate-500 truncate">
+                    <p className="mt-1 text-xs font-medium text-slate-600 truncate">
                       {cumulativeMetrics.highestSemester
                         ? cumulativeMetrics.highestSemester.name
                         : 'No data yet'}
@@ -2241,8 +2278,8 @@ export default function App() {
 
                 {/* 7. Lowest Semester CWA */}
                 <div className="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs flex flex-col justify-between">
-                  <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
-                    7. Lowest Semester CWA
+                  <span className="text-xs font-bold uppercase tracking-wide text-slate-500">
+                    Lowest Semester CWA
                   </span>
                   <div className="mt-2">
                     <span className="text-3xl sm:text-4xl font-extrabold tracking-tight text-amber-700 tabular-nums">
