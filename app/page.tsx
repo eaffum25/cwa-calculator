@@ -1,3 +1,3 @@
 "use client";
 
-export { default } from "../knust_cwa_calculator";
+export { default } from "../cwa_calculator";

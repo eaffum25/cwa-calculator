@@ -37,7 +37,8 @@ import {
   Info,
   Smartphone,
   ExternalLink,
-  Compass
+  Compass,
+  Menu
 } from 'lucide-react';
 import {
   ResponsiveContainer,
@@ -59,7 +60,7 @@ import {
 // ============================================================================
 const STORAGE_KEY = 'knust_cwa_records_v1';
 
-const DEFAULT_KNUST_CLASSIFICATIONS = [
+const DEFAULT_CLASSIFICATIONS = [
   { label: 'First Class', min: 70.0 },
   { label: 'Second Class (Upper Division)', min: 60.0 },
   { label: 'Second Class (Lower Division)', min: 50.0 },
@@ -111,7 +112,7 @@ export function validateCourse(course) {
 }
 
 /**
- * Calculates Semester CWA using strict KNUST credit-weighted formula:
+ * Calculates Semester CWA using the strict credit-weighted formula:
  * Semester CWA = Σ(Credit Hours × Course Marks) / Σ(Credit Hours)
  * Maintains full floating-point precision internally.
  */
@@ -147,7 +148,7 @@ export function calculateSemesterMetrics(courses = []) {
 }
 
 /**
- * Calculates Cumulative CWA across multiple semesters using strict KNUST formula:
+ * Calculates Cumulative CWA across multiple semesters using the strict credit-weighted formula:
  * Cumulative CWA = Σ(All Credit Hours × All Course Marks) / Σ(All Credit Hours)
  * NEVER averages semester CWAs directly.
  */
@@ -370,7 +371,7 @@ export function formatCWA(value, fallback = '0.00') {
 }
 
 // ============================================================================
-// 3. SAMPLE KNUST TRANSCRIPT (OPTIONAL ONE-CLICK DEMO LOADER)
+// 3. SAMPLE ACADEMIC TRANSCRIPT (OPTIONAL ONE-CLICK DEMO LOADER)
 // ============================================================================
 function createSampleTranscript() {
   return [
@@ -684,7 +685,7 @@ function ConfirmModal({ isOpen, title, message, confirmLabel = 'Confirm', danger
             <AlertTriangle className="w-6 h-6" />
           </div>
           <div>
-            <h3 className="text-lg font-bold text-slate-900">{title}</h3>
+            <h3 className="text-base sm:text-lg font-semibold tracking-tight text-slate-900">{title}</h3>
             <p className="mt-1.5 text-sm text-slate-600 leading-relaxed">{message}</p>
           </div>
         </div>
@@ -700,7 +701,7 @@ function ConfirmModal({ isOpen, title, message, confirmLabel = 'Confirm', danger
             type="button"
             onClick={onConfirm}
             className={`px-4 py-2.5 rounded-xl text-sm font-semibold text-white shadow-sm transition-colors ${
-              danger ? 'bg-rose-600 hover:bg-rose-700' : 'bg-[#1E3A8A] hover:bg-[#0F172A]'
+              danger ? 'bg-rose-600 hover:bg-rose-700' : 'bg-[#082052] hover:brightness-110'
             }`}
           >
             {confirmLabel}
@@ -739,19 +740,19 @@ function LandingView({ onEnterApp, hasSavedData, cumulativeCwa }) {
   ];
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] text-slate-900 flex flex-col">
+    <div className="min-h-screen bg-[#F8F0E5] text-[#082052] flex flex-col">
       {/* Top Navbar */}
-      <header className="sticky top-0 z-30 bg-[#0F172A]/95 backdrop-blur-md border-b border-slate-800 text-white">
+      <header className="sticky top-0 z-30 bg-[#082052]/95 backdrop-blur-md border-b border-slate-800 text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#F59E0B] to-[#D97706] flex items-center justify-center text-[#0F172A] font-extrabold shadow-md">
+            <div className="w-10 h-10 rounded-xl bg-[#F8F0E5] flex items-center justify-center text-[#082052] font-extrabold shadow-md">
               <GraduationCap className="w-6 h-6" />
             </div>
             <div>
               <span className="font-extrabold tracking-tight text-base sm:text-lg block leading-none">
-                KNUST CWA Calculator
+                CWA Calculator
               </span>
-              <span className="text-[11px] font-medium text-amber-400 tracking-wider uppercase">
+              <span className="text-xs font-medium text-[#F8F0E5] tracking-wider uppercase">
                 Calculate. Track. Improve.
               </span>
             </div>
@@ -759,13 +760,13 @@ function LandingView({ onEnterApp, hasSavedData, cumulativeCwa }) {
 
           <div className="flex items-center gap-3">
             {hasSavedData && (
-              <span className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-slate-800 text-amber-300 border border-slate-700 tabular-nums">
+              <span className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-slate-800 text-[#F8F0E5] border border-slate-700 tabular-nums">
                 Saved CWA: {formatCWA(cumulativeCwa)}
               </span>
             )}
             <button
               onClick={() => onEnterApp('dashboard')}
-              className="px-4 py-2 rounded-xl bg-[#F59E0B] hover:bg-[#D97706] text-[#0F172A] font-bold text-sm transition-all shadow-sm"
+              className="px-4 py-2 rounded-xl bg-[#F8F0E5] hover:brightness-95 text-[#082052] font-bold text-sm transition-all shadow-sm"
             >
               Open Workspace
             </button>
@@ -775,37 +776,37 @@ function LandingView({ onEnterApp, hasSavedData, cumulativeCwa }) {
 
       {/* Hero Section */}
       <main className="flex-1">
-        <section className="relative overflow-hidden bg-gradient-to-b from-[#0F172A] via-[#1E3A8A] to-[#0F172A] text-white py-16 sm:py-24 px-4 sm:px-6 lg:px-8">
+        <section className="relative overflow-hidden bg-gradient-to-b from-[#082052] via-[#082052] to-[#082052] text-white py-16 sm:py-24 px-4 sm:px-6 lg:px-8">
           <div className="max-w-5xl mx-auto text-center">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-amber-300 text-xs font-semibold tracking-wide mb-6">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-[#F8F0E5] text-xs font-semibold tracking-wide mb-6">
               <Sparkles className="w-3.5 h-3.5" />
-              Built for Kwame Nkrumah University of Science &amp; Technology (KNUST) Students
+              Built for students tracking their academic progress
             </div>
 
-            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
-              KNUST CWA Calculator
-              <span className="block mt-2 text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-amber-400 to-sky-300">
+            <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight leading-[1.15]">
+              CWA Calculator
+              <span className="block mt-2 text-transparent bg-clip-text bg-gradient-to-r from-[#F8F0E5] via-[#F8F0E5] to-white">
                 Calculate. Track. Improve.
               </span>
             </h1>
 
             <p className="mt-6 max-w-2xl mx-auto text-base sm:text-lg text-slate-200 leading-relaxed">
-              A precision academic companion designed around KNUST’s credit-weighted Cumulative Weighted Average system. Calculate semester results, monitor multi-year progression, and plan future targets offline or on any device.
+              A precision academic companion for tracking your credit-weighted Cumulative Weighted Average. Calculate semester results, monitor multi-year progression, and plan future targets offline or on any device.
             </p>
 
             <div className="mt-9 flex flex-col sm:flex-row items-center justify-center gap-4">
               <button
                 onClick={() => onEnterApp('calculator')}
-                className="w-full sm:w-auto px-7 py-4 rounded-xl bg-[#F59E0B] hover:bg-[#D97706] text-[#0F172A] font-extrabold text-base shadow-lg shadow-amber-500/20 flex items-center justify-center gap-2.5 transition-all"
+                className="w-full sm:w-auto px-7 py-4 rounded-xl bg-[#F8F0E5] hover:brightness-95 text-[#082052] font-extrabold text-base shadow-lg shadow-[#F8F0E5]/20 flex items-center justify-center gap-2.5 transition-all"
               >
                 <Calculator className="w-5 h-5" />
                 Launch Calculator
               </button>
               <button
                 onClick={() => onEnterApp('projector')}
-                className="w-full sm:w-auto px-7 py-4 rounded-xl bg-white/15 hover:bg-white/25 text-white border border-amber-300/40 font-bold text-base flex items-center justify-center gap-2.5 transition-all"
+                className="w-full sm:w-auto px-7 py-4 rounded-xl bg-white/15 hover:bg-white/25 text-white border border-[#F8F0E5]/40 font-bold text-base flex items-center justify-center gap-2.5 transition-all"
               >
-                <Compass className="w-5 h-5 text-amber-300" />
+                <Compass className="w-5 h-5 text-[#F8F0E5]" />
                 Project Next Semester
               </button>
               <button
@@ -832,7 +833,7 @@ function LandingView({ onEnterApp, hasSavedData, cumulativeCwa }) {
         {/* Features Grid */}
         <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
           <div className="text-center mb-12">
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
+            <h2 className="text-base sm:text-lg font-semibold tracking-tight text-slate-900">
               Everything You Need to Master Your Academic Journey
             </h2>
             <p className="mt-2 text-slate-600 text-sm sm:text-base">
@@ -848,10 +849,10 @@ function LandingView({ onEnterApp, hasSavedData, cumulativeCwa }) {
                   key={index}
                   className="bg-white rounded-2xl p-6 border border-slate-200/90 shadow-xs hover:shadow-md transition-shadow"
                 >
-                  <div className="w-12 h-12 rounded-xl bg-[#1E3A8A]/10 text-[#1E3A8A] flex items-center justify-center mb-4">
+                  <div className="w-12 h-12 rounded-xl bg-[#F8F0E5] text-[#082052] flex items-center justify-center mb-4">
                     <Icon className="w-6 h-6" />
                   </div>
-                  <h3 className="text-lg font-bold text-slate-900">{feat.title}</h3>
+                  <h3 className="text-base sm:text-lg font-semibold tracking-tight text-slate-900">{feat.title}</h3>
                   <p className="mt-2 text-sm text-slate-600 leading-relaxed">{feat.desc}</p>
                 </div>
               );
@@ -861,7 +862,7 @@ function LandingView({ onEnterApp, hasSavedData, cumulativeCwa }) {
       </main>
 
       <footer className="bg-white border-t border-slate-200 py-6 px-4 text-center text-xs text-slate-500">
-        KNUST CWA Calculator • Calculate. Track. Improve. • All academic records remain privately stored on your device.
+        CWA Calculator • Calculate. Track. Improve. • All academic records remain privately stored on your device.
       </footer>
     </div>
   );
@@ -874,10 +875,11 @@ export default function App() {
   // View mode: 'workspace' (default for instant utility) or 'landing'
   const [viewMode, setViewMode] = useState('workspace');
   const [activeTab, setActiveTab] = useState('dashboard');
+  const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false);
 
   // Persistent State in LocalStorage
   const [semesters, setSemesters] = useState([]);
-  const [classificationBounds, setClassificationBounds] = useState(DEFAULT_KNUST_CLASSIFICATIONS);
+  const [classificationBounds, setClassificationBounds] = useState(DEFAULT_CLASSIFICATIONS);
   const [showClassificationOnDashboard, setShowClassificationOnDashboard] = useState(true);
   const [isLoaded, setIsLoaded] = useState(false);
   const [reportDate, setReportDate] = useState('');
@@ -886,6 +888,22 @@ export default function App() {
   useEffect(() => {
     setReportDate(new Date().toLocaleDateString());
   }, []);
+
+  useEffect(() => {
+    if (!isMobileSidebarOpen) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') setIsMobileSidebarOpen(false);
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [isMobileSidebarOpen]);
 
   // Semester Calculator State
   const [editingSemesterId, setEditingSemesterId] = useState(null);
@@ -1496,7 +1514,7 @@ export default function App() {
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = `KNUST_CWA_Transcript_${new Date().toISOString().slice(0, 10)}.csv`;
+    link.download = `CWA_Calculator_Transcript_${new Date().toISOString().slice(0, 10)}.csv`;
     link.click();
     URL.revokeObjectURL(url);
     showToast('Downloaded CSV transcript report.', 'success');
@@ -1504,7 +1522,7 @@ export default function App() {
 
   const handleExportJSON = () => {
     const payload = {
-      app: 'KNUST CWA Calculator',
+      app: 'CWA Calculator',
       version: 1,
       exportedAt: new Date().toISOString(),
       semesters,
@@ -1515,7 +1533,7 @@ export default function App() {
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = `knust-cwa-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    link.download = `cwa-calculator-backup-${new Date().toISOString().slice(0, 10)}.json`;
     link.click();
     URL.revokeObjectURL(url);
     showToast('Exported JSON backup file.', 'success');
@@ -1548,7 +1566,7 @@ export default function App() {
     const sample = createSampleTranscript();
     setSemesters(sample);
     setExpandedSemesterIds({ [sample[0].id]: true });
-    showToast('Loaded sample KNUST transcript (3 semesters).', 'success');
+    showToast('Loaded sample academic transcript (3 semesters).', 'success');
   };
 
   const handleResetAllData = () => {
@@ -1577,7 +1595,7 @@ export default function App() {
     deferredInstallPrompt.prompt();
     const { outcome } = await deferredInstallPrompt.userChoice;
     if (outcome === 'accepted') {
-      showToast('KNUST CWA Calculator installed!', 'success');
+      showToast('CWA Calculator installed!', 'success');
     }
     setDeferredInstallPrompt(null);
   };
@@ -1586,14 +1604,14 @@ export default function App() {
   // NAVIGATION CONFIGURATION
   // ============================================================================
   const navItems = [
-    { id: 'dashboard', label: 'Dashboard', shortLabel: 'Home', icon: LayoutDashboard },
-    { id: 'calculator', label: 'Semester Calculator', shortLabel: 'Calc', icon: Calculator },
-    { id: 'projector', label: 'Next-Sem Projector', shortLabel: 'Project', icon: Compass },
-    { id: 'cumulative', label: 'Cumulative CWA', shortLabel: 'Records', icon: Layers },
-    { id: 'tracker', label: 'Performance Tracker', shortLabel: 'Track', icon: TrendingUp },
-    { id: 'target', label: 'Target Calculator', shortLabel: 'Target', icon: Target },
-    { id: 'whatif', label: 'What-If Analysis', shortLabel: 'What-If', icon: Sliders },
-    { id: 'settings', label: 'Settings & Export', shortLabel: 'Settings', icon: Settings }
+    { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
+    { id: 'calculator', label: 'Semester Calculator', icon: Calculator },
+    { id: 'projector', label: 'Next-Sem Projector', icon: Compass },
+    { id: 'cumulative', label: 'Cumulative CWA', icon: Layers },
+    { id: 'tracker', label: 'Performance Tracker', icon: TrendingUp },
+    { id: 'target', label: 'Target Calculator', icon: Target },
+    { id: 'whatif', label: 'What-If Analysis', icon: Sliders },
+    { id: 'settings', label: 'Settings & Export', icon: Settings }
   ];
 
   // If user switched to Landing Page view
@@ -1625,7 +1643,7 @@ export default function App() {
     }));
 
   return (
-    <div className="print-root min-h-screen bg-[#F8FAFC] text-slate-900 flex flex-col md:flex-row font-sans">
+    <div className="print-root min-h-screen bg-[#F8F0E5] text-[#082052] flex flex-col md:flex-row font-sans">
       {/* Print-specific CSS */}
       <style>{`
         .print-report { display: none; }
@@ -1690,7 +1708,7 @@ export default function App() {
 
       <section className="print-report" aria-label="Academic performance report">
         <header className="report-header">
-          <p className="report-kicker">KNUST CWA Calculator</p>
+          <p className="report-kicker">CWA Calculator</p>
           <h1>Academic Performance &amp; CWA Summary Report</h1>
           <p className="report-meta">Generated: {reportDate || '—'}</p>
         </header>
@@ -1807,25 +1825,45 @@ export default function App() {
         </footer>
       </section>
 
+      {isMobileSidebarOpen && (
+        <button
+          type="button"
+          aria-label="Close navigation menu"
+          onClick={() => setIsMobileSidebarOpen(false)}
+          className="no-print fixed inset-0 z-40 bg-slate-950/60 md:hidden"
+        />
+      )}
+
       {/* ====================================================================
-          DESKTOP SIDEBAR NAVIGATION
+          RESPONSIVE SIDEBAR NAVIGATION
          ==================================================================== */}
-      <aside className="no-print hidden md:flex md:w-68 lg:w-72 md:flex-col md:fixed md:inset-y-0 bg-[#0F172A] text-white border-r border-slate-800 z-30">
+      <aside
+        id="primary-navigation"
+        aria-label="Primary navigation"
+        className={`no-print fixed inset-y-0 left-0 z-50 flex w-72 max-w-[85vw] flex-col bg-[#082052] text-white border-r border-slate-800 transition-transform duration-300 ease-in-out md:z-30 md:w-68 md:max-w-none md:translate-x-0 md:flex lg:w-72 ${
+          isMobileSidebarOpen
+            ? 'translate-x-0 visible'
+            : '-translate-x-full invisible md:translate-x-0 md:visible'
+        }`}
+      >
         {/* Brand Header */}
         <div className="p-5 border-b border-slate-800 flex items-center justify-between">
           <button
-            onClick={() => setViewMode('landing')}
+            onClick={() => {
+              setViewMode('landing');
+              setIsMobileSidebarOpen(false);
+            }}
             className="flex items-center gap-3 text-left group"
             title="View Landing Page"
           >
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#F59E0B] to-[#D97706] flex items-center justify-center text-[#0F172A] shadow-md group-hover:scale-105 transition-transform">
+            <div className="w-10 h-10 rounded-xl bg-[#F8F0E5] flex items-center justify-center text-[#082052] shadow-md group-hover:scale-105 transition-transform">
               <GraduationCap className="w-6 h-6" />
             </div>
             <div>
               <span className="font-extrabold text-base tracking-tight block leading-tight">
-                KNUST CWA
+                CWA Calculator
               </span>
-              <span className="text-[11px] font-semibold text-amber-400 tracking-wider uppercase">
+              <span className="text-xs font-semibold text-[#F8F0E5] tracking-wider uppercase">
                 Calculate. Track. Improve.
               </span>
             </div>
@@ -1833,13 +1871,13 @@ export default function App() {
         </div>
 
         {/* Live Cumulative CWA Pill in Sidebar */}
-        <div className="mx-4 mt-4 p-4 rounded-2xl bg-gradient-to-br from-[#1E3A8A] to-slate-900 border border-blue-800/60">
-          <div className="flex items-center justify-between text-xs text-blue-200 font-medium">
+        <div className="mx-4 mt-4 p-4 rounded-2xl bg-gradient-to-br from-[#082052] to-slate-900 border border-[#F8F0E5]/20">
+          <div className="flex items-center justify-between text-xs text-[#F8F0E5] font-medium">
             <span>Cumulative CWA</span>
             <span className="tabular-nums">{cumulativeMetrics.cumulativeCredits} Credits</span>
           </div>
           <div className="mt-1 flex items-baseline justify-between">
-            <span className="text-3xl font-extrabold text-white tabular-nums tracking-tight">
+            <span className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white tabular-nums">
               {cumulativeMetrics.cumulativeCwa !== null
                 ? formatCWA(cumulativeMetrics.cumulativeCwa)
                 : '—'}
@@ -1860,21 +1898,24 @@ export default function App() {
         </div>
 
         {/* Navigation Links */}
-        <nav className="flex-1 px-3 py-4 space-y-1 overflow-y-auto">
+        <nav aria-label="Application sections" className="flex-1 px-3 py-4 space-y-1 overflow-y-auto">
           {navItems.map((item) => {
             const Icon = item.icon;
             const active = activeTab === item.id;
             return (
               <button
                 key={item.id}
-                onClick={() => setActiveTab(item.id)}
+                onClick={() => {
+                  setActiveTab(item.id);
+                  setIsMobileSidebarOpen(false);
+                }}
                 className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-all ${
                   active
-                    ? 'bg-[#F59E0B] text-[#0F172A] shadow-sm'
+                    ? 'bg-[#F8F0E5] text-[#082052] shadow-sm'
                     : 'text-slate-300 hover:bg-slate-800/80 hover:text-white'
                 }`}
               >
-                <Icon className={`w-4.5 h-4.5 shrink-0 ${active ? 'text-[#0F172A]' : 'text-slate-400'}`} />
+                <Icon className={`w-4.5 h-4.5 shrink-0 ${active ? 'text-[#082052]' : 'text-slate-400'}`} />
                 <span>{item.label}</span>
               </button>
             );
@@ -1893,7 +1934,10 @@ export default function App() {
             </button>
           )}
           <button
-            onClick={() => setViewMode('landing')}
+            onClick={() => {
+              setViewMode('landing');
+              setIsMobileSidebarOpen(false);
+            }}
             className="w-full py-2 px-3 rounded-xl bg-slate-800/80 hover:bg-slate-800 text-slate-300 text-xs font-medium flex items-center justify-center gap-2 transition-colors"
           >
             <ExternalLink className="w-3.5 h-3.5" />
@@ -1905,25 +1949,38 @@ export default function App() {
       {/* ====================================================================
           MOBILE TOP HEADER
          ==================================================================== */}
-      <header className="no-print md:hidden sticky top-0 z-30 bg-[#0F172A] text-white px-4 h-15 flex items-center justify-between border-b border-slate-800 shadow-sm">
+      <header className="no-print md:hidden sticky top-0 z-30 bg-[#082052] text-white px-3 h-15 flex items-center gap-2 border-b border-slate-800 shadow-sm">
+        <button
+          type="button"
+          onClick={() => setIsMobileSidebarOpen((open) => !open)}
+          aria-label={isMobileSidebarOpen ? 'Close navigation menu' : 'Open navigation menu'}
+          aria-expanded={isMobileSidebarOpen}
+          aria-controls="primary-navigation"
+          className="shrink-0 p-2 rounded-lg text-slate-200 hover:bg-slate-800"
+        >
+          {isMobileSidebarOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+        </button>
+
         <button
           onClick={() => setViewMode('landing')}
-          className="flex items-center gap-2.5 text-left"
+          className="flex min-w-0 flex-1 items-center gap-2 text-left"
         >
-          <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#F59E0B] to-[#D97706] flex items-center justify-center text-[#0F172A]">
-            <GraduationCap className="w-5 h-5" />
+          <div className="w-8 h-8 shrink-0 rounded-xl bg-[#F8F0E5] flex items-center justify-center text-[#082052]">
+            <GraduationCap className="w-4.5 h-4.5" />
           </div>
-          <div>
-            <span className="font-extrabold text-sm block leading-none">KNUST CWA Calculator</span>
-            <span className="text-[10px] text-amber-400 font-semibold uppercase tracking-wider">
+          <div className="min-w-0">
+            <span className="font-extrabold text-xs sm:text-sm block leading-tight truncate">
+              CWA Calculator
+            </span>
+            <span className="hidden sm:block text-xs text-[#F8F0E5] font-semibold uppercase tracking-wider truncate">
               Calculate. Track. Improve.
             </span>
           </div>
         </button>
 
-        <div className="flex items-center gap-2">
-          <div className="px-2.5 py-1 rounded-lg bg-[#1E3A8A] border border-blue-700/60 text-right">
-            <span className="text-[9px] uppercase text-blue-200 block leading-none">CWA</span>
+        <div className="flex shrink-0 items-center gap-1">
+          <div className="px-2 py-1 rounded-lg bg-[#082052] border border-[#F8F0E5]/30 text-right">
+            <span className="text-xs uppercase text-[#F8F0E5] block leading-none">CWA</span>
             <span className="text-sm font-extrabold tabular-nums text-white">
               {cumulativeMetrics.cumulativeCwa !== null
                 ? formatCWA(cumulativeMetrics.cumulativeCwa)
@@ -1931,11 +1988,14 @@ export default function App() {
             </span>
           </div>
           <button
-            onClick={() => setActiveTab('settings')}
+            onClick={() => {
+              setActiveTab('settings');
+              setIsMobileSidebarOpen(false);
+            }}
             aria-label="Settings"
             className={`p-2 rounded-lg transition-colors ${
               activeTab === 'settings'
-                ? 'bg-[#F59E0B] text-[#0F172A]'
+                ? 'bg-[#F8F0E5] text-[#082052]'
                 : 'text-slate-300 hover:bg-slate-800/80 hover:text-white'
             }`}
           >
@@ -1947,7 +2007,7 @@ export default function App() {
       {/* ====================================================================
           MAIN CONTENT AREA
          ==================================================================== */}
-      <main className="flex-1 md:pl-68 lg:pl-72 pb-24 md:pb-10">
+      <main className="flex-1 md:pl-68 lg:pl-72 pb-8 md:pb-10">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
           {/* ================================================================
               TAB 1: DASHBOARD
@@ -1955,14 +2015,14 @@ export default function App() {
           {activeTab === 'dashboard' && (
             <div className="space-y-6">
               {/* Welcome Banner */}
-              <div className="rounded-2xl bg-gradient-to-r from-[#0F172A] via-[#1E3A8A] to-[#0F172A] text-white p-6 sm:p-8 shadow-md">
+              <div className="rounded-2xl bg-gradient-to-r from-[#082052] via-[#082052] to-[#082052] text-white p-6 sm:p-8 shadow-md">
                 <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
                   <div>
-                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-amber-300 text-xs font-semibold mb-3">
+                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-[#F8F0E5] text-xs font-semibold mb-3">
                       <Award className="w-3.5 h-3.5" />
-                      KNUST Student Academic Dashboard
+                      Student Academic Dashboard
                     </div>
-                    <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight">
+                    <h1 className="text-2xl sm:text-3xl font-bold tracking-tight leading-tight text-white">
                       Welcome back, Scholar
                     </h1>
                     <p className="mt-1.5 text-sm sm:text-base text-slate-200 max-w-2xl">
@@ -1970,23 +2030,23 @@ export default function App() {
                         ? `You have completed ${cumulativeMetrics.completedSemestersCount} semester(s) totaling ${cumulativeMetrics.cumulativeCredits} credit hours with a Cumulative CWA of ${formatCWA(
                             cumulativeMetrics.cumulativeCwa
                           )}.`
-                        : 'Start by calculating your current semester courses or load a sample KNUST transcript to explore analytics.'}
+                        : 'Start by calculating your current semester courses or load a sample academic transcript to explore analytics.'}
                     </p>
                   </div>
 
                   <div className="no-print flex flex-wrap items-center gap-3 shrink-0">
                     <button
                       onClick={() => setActiveTab('calculator')}
-                      className="px-5 py-3 rounded-xl bg-[#F59E0B] hover:bg-[#D97706] text-[#0F172A] font-bold text-sm flex items-center gap-2 shadow-sm transition-colors"
+                      className="px-5 py-3 rounded-xl bg-[#F8F0E5] hover:brightness-95 text-[#082052] font-bold text-sm flex items-center gap-2 shadow-sm transition-colors"
                     >
                       <Plus className="w-4 h-4" />
                       New Semester
                     </button>
                     <button
                       onClick={() => setActiveTab('projector')}
-                      className="px-5 py-3 rounded-xl bg-white/15 hover:bg-white/25 text-white border border-amber-300/35 font-semibold text-sm flex items-center gap-2 transition-colors"
+                      className="px-5 py-3 rounded-xl bg-white/15 hover:bg-white/25 text-white border border-[#F8F0E5]/35 font-semibold text-sm flex items-center gap-2 transition-colors"
                     >
-                      <Compass className="w-4 h-4 text-amber-300" />
+                      <Compass className="w-4 h-4 text-[#F8F0E5]" />
                       Project Next Sem
                     </button>
                     <button
@@ -2004,15 +2064,15 @@ export default function App() {
               {semesters.length === 0 && (
                 <div className="bg-white rounded-2xl p-6 border border-slate-200 shadow-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                   <div className="flex items-start gap-3.5">
-                    <div className="p-3 rounded-xl bg-amber-50 text-[#D97706] shrink-0">
+                    <div className="p-3 rounded-xl bg-[#F8F0E5] text-[#082052] shrink-0">
                       <BookOpen className="w-6 h-6" />
                     </div>
                     <div>
-                      <h2 className="text-base font-bold text-slate-900">
+                      <h2 className="text-base sm:text-lg font-semibold tracking-tight text-slate-900">
                         Your Academic Record is Currently Empty
                       </h2>
                       <p className="text-sm text-slate-600 mt-0.5">
-                        Add your actual courses in the Semester Calculator, or load a sample 3-semester KNUST Computer Science transcript to test charts and projections.
+                        Add your actual courses in the Semester Calculator, or load a sample 3-semester academic transcript to test charts and projections.
                       </p>
                     </div>
                   </div>
@@ -2021,11 +2081,11 @@ export default function App() {
                       onClick={handleLoadSampleTranscript}
                       className="flex-1 sm:flex-initial px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition-colors"
                     >
-                      Load Sample KNUST Transcript
+                      Load Sample Transcript
                     </button>
                     <button
                       onClick={() => setActiveTab('calculator')}
-                      className="flex-1 sm:flex-initial px-4 py-2.5 rounded-xl bg-[#1E3A8A] hover:bg-[#0F172A] text-white text-xs font-bold transition-colors"
+                      className="flex-1 sm:flex-initial px-4 py-2.5 rounded-xl bg-[#082052] hover:brightness-110 text-white text-xs font-bold transition-colors"
                     >
                       Enter Courses
                     </button>
@@ -2036,9 +2096,9 @@ export default function App() {
               {/* 7 Summary KPI Cards */}
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 {/* 1. Prominent Cumulative CWA Card */}
-                <div className="sm:col-span-2 bg-white rounded-2xl p-6 border-2 border-[#1E3A8A]/20 shadow-xs flex flex-col justify-between">
+                <div className="sm:col-span-2 bg-white rounded-2xl p-6 border-2 border-[#082052]/20 shadow-xs flex flex-col justify-between">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold uppercase tracking-wider text-[#1E3A8A]">
+                    <span className="text-xs font-bold uppercase tracking-wider text-[#082052]">
                       1. Current Cumulative CWA
                     </span>
                     {matchedClassification && (
@@ -2048,7 +2108,7 @@ export default function App() {
                     )}
                   </div>
                   <div className="mt-3 flex items-baseline gap-3">
-                    <span className="text-4xl sm:text-5xl font-extrabold text-slate-900 tabular-nums tracking-tight">
+                    <span className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#082052] tabular-nums">
                       {cumulativeMetrics.cumulativeCwa !== null
                         ? formatCWA(cumulativeMetrics.cumulativeCwa)
                         : '0.00'}
@@ -2067,7 +2127,7 @@ export default function App() {
                     2. Most Recent Semester
                   </span>
                   <div className="mt-2">
-                    <span className="text-3xl font-extrabold text-slate-900 tabular-nums">
+                    <span className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#082052] tabular-nums">
                       {cumulativeMetrics.mostRecentSemester
                         ? formatCWA(cumulativeMetrics.mostRecentSemester.metrics.cwa)
                         : '—'}
@@ -2086,7 +2146,7 @@ export default function App() {
                     3. Credit Hours Completed
                   </span>
                   <div className="mt-2">
-                    <span className="text-3xl font-extrabold text-slate-900 tabular-nums">
+                    <span className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#082052] tabular-nums">
                       {cumulativeMetrics.cumulativeCredits}
                     </span>
                     <p className="mt-1 text-xs font-medium text-slate-500 tabular-nums">
@@ -2101,7 +2161,7 @@ export default function App() {
                     4. Semesters Completed
                   </span>
                   <div className="mt-2">
-                    <span className="text-3xl font-extrabold text-slate-900 tabular-nums">
+                    <span className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#082052] tabular-nums">
                       {cumulativeMetrics.completedSemestersCount}
                     </span>
                     <p className="mt-1 text-xs font-medium text-slate-500">
@@ -2118,7 +2178,7 @@ export default function App() {
                   <div className="mt-2">
                     {cumulativeMetrics.latestTrendDelta === null ? (
                       <>
-                        <span className="text-xl font-bold text-slate-700 flex items-center gap-1.5">
+                        <span className="text-xl sm:text-2xl font-bold tracking-tight tabular-nums text-slate-700 flex items-center gap-1.5">
                           <Minus className="w-5 h-5 text-slate-400" />
                           Baseline
                         </span>
@@ -2128,7 +2188,7 @@ export default function App() {
                       </>
                     ) : cumulativeMetrics.latestTrendDelta > 0.005 ? (
                       <>
-                        <span className="text-2xl font-extrabold text-emerald-600 flex items-center gap-1 tabular-nums">
+                        <span className="text-xl sm:text-2xl font-bold tracking-tight tabular-nums text-emerald-600 flex items-center gap-1">
                           <ArrowUpRight className="w-6 h-6" />
                           Improving (+{cumulativeMetrics.latestTrendDelta.toFixed(2)})
                         </span>
@@ -2138,7 +2198,7 @@ export default function App() {
                       </>
                     ) : cumulativeMetrics.latestTrendDelta < -0.005 ? (
                       <>
-                        <span className="text-2xl font-extrabold text-rose-600 flex items-center gap-1 tabular-nums">
+                        <span className="text-xl sm:text-2xl font-bold tracking-tight tabular-nums text-rose-600 flex items-center gap-1">
                           <ArrowDownRight className="w-6 h-6" />
                           Declining ({cumulativeMetrics.latestTrendDelta.toFixed(2)})
                         </span>
@@ -2148,7 +2208,7 @@ export default function App() {
                       </>
                     ) : (
                       <>
-                        <span className="text-2xl font-extrabold text-sky-600 flex items-center gap-1 tabular-nums">
+                        <span className="text-xl sm:text-2xl font-bold tracking-tight tabular-nums text-sky-600 flex items-center gap-1">
                           <Minus className="w-6 h-6" />
                           Steady (0.00)
                         </span>
@@ -2166,7 +2226,7 @@ export default function App() {
                     6. Highest Semester CWA
                   </span>
                   <div className="mt-2">
-                    <span className="text-3xl font-extrabold text-emerald-700 tabular-nums">
+                    <span className="text-3xl sm:text-4xl font-extrabold tracking-tight text-emerald-700 tabular-nums">
                       {cumulativeMetrics.highestSemester
                         ? formatCWA(cumulativeMetrics.highestSemester.metrics.cwa)
                         : '—'}
@@ -2185,7 +2245,7 @@ export default function App() {
                     7. Lowest Semester CWA
                   </span>
                   <div className="mt-2">
-                    <span className="text-3xl font-extrabold text-amber-700 tabular-nums">
+                    <span className="text-3xl sm:text-4xl font-extrabold tracking-tight text-amber-700 tabular-nums">
                       {cumulativeMetrics.lowestSemester
                         ? formatCWA(cumulativeMetrics.lowestSemester.metrics.cwa)
                         : '—'}
@@ -2204,7 +2264,7 @@ export default function App() {
                 <div className="lg:col-span-2 bg-white rounded-2xl p-6 border border-slate-200 shadow-xs">
                   <div className="flex items-center justify-between mb-4">
                     <div>
-                      <h2 className="text-base font-bold text-slate-900">
+                      <h2 className="text-base sm:text-lg font-semibold tracking-tight text-slate-900">
                         CWA Progression Overview
                       </h2>
                       <p className="text-xs text-slate-500">
@@ -2213,7 +2273,7 @@ export default function App() {
                     </div>
                     <button
                       onClick={() => setActiveTab('tracker')}
-                      className="text-xs font-bold text-[#1E3A8A] hover:underline"
+                      className="text-xs font-bold text-[#082052] hover:underline"
                     >
                       Full Tracker →
                     </button>
@@ -2246,7 +2306,7 @@ export default function App() {
                             type="monotone"
                             dataKey="cumulativeCwa"
                             name="Cumulative CWA"
-                            stroke="#1E3A8A"
+                            stroke="#082052"
                             strokeWidth={3}
                             dot={{ r: 5 }}
                           />
@@ -2267,10 +2327,10 @@ export default function App() {
                 {/* Recent Semesters List */}
                 <div className="bg-white rounded-2xl p-6 border border-slate-200 shadow-xs flex flex-col">
                   <div className="flex items-center justify-between mb-4">
-                    <h2 className="text-base font-bold text-slate-900">Recorded Semesters</h2>
+                    <h2 className="text-base sm:text-lg font-semibold tracking-tight text-slate-900">Recorded Semesters</h2>
                     <button
                       onClick={() => setActiveTab('cumulative')}
-                      className="text-xs font-bold text-[#1E3A8A] hover:underline"
+                      className="text-xs font-bold text-[#082052] hover:underline"
                     >
                       Manage All →
                     </button>
@@ -2281,7 +2341,7 @@ export default function App() {
                       <p className="text-sm text-slate-500">No semesters recorded yet.</p>
                       <button
                         onClick={() => setActiveTab('calculator')}
-                        className="mt-3 px-4 py-2 rounded-xl bg-[#1E3A8A] text-white text-xs font-bold"
+                        className="mt-3 px-4 py-2 rounded-xl bg-[#082052] text-white text-xs font-bold"
                       >
                         Calculate First Semester
                       </button>
@@ -2297,17 +2357,17 @@ export default function App() {
                             className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center justify-between gap-3"
                           >
                             <div className="min-w-0">
-                              <p className="text-sm font-bold text-slate-900 truncate">{sem.name}</p>
+                              <p className="text-sm font-bold text-[#082052] truncate">{sem.name}</p>
                               <p className="text-xs text-slate-500 tabular-nums">
                                 {sem.metrics.validCourseCount} courses • {sem.metrics.totalCredits}{' '}
                                 credits
                               </p>
                             </div>
                             <div className="text-right shrink-0">
-                              <span className="text-base font-extrabold text-[#1E3A8A] tabular-nums block">
+                              <span className="text-base font-extrabold text-[#082052] tabular-nums block">
                                 {formatCWA(sem.metrics.cwa)}
                               </span>
-                              <span className="text-[11px] text-slate-500 tabular-nums">
+                              <span className="text-xs text-slate-500 tabular-nums">
                                 Cum: {formatCWA(sem.runningCumulativeCwa)}
                               </span>
                             </div>
@@ -2327,7 +2387,7 @@ export default function App() {
             <div className="space-y-6">
               <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                 <div>
-                  <h1 className="text-2xl font-extrabold text-slate-900">
+                  <h1 className="text-2xl sm:text-3xl font-bold tracking-tight leading-tight text-slate-900">
                     {editingSemesterId ? 'Edit Saved Semester' : 'Semester CWA Calculator'}
                   </h1>
                   <p className="text-sm text-slate-600">
@@ -2360,12 +2420,12 @@ export default function App() {
                       value={semesterLabel}
                       onChange={(e) => setSemesterLabel(e.target.value)}
                       placeholder="e.g., Year 1 - Semester 1"
-                      className="w-full sm:max-w-md px-4 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#1E3A8A]"
+                      className="w-full sm:max-w-md px-4 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold text-[#082052] focus:outline-none focus:ring-2 focus:ring-[#082052]"
                     />
                   </div>
 
                   {/* Desktop Table Header */}
-                  <div className="hidden sm:grid sm:grid-cols-12 gap-3 px-2 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                  <div className="hidden sm:grid sm:grid-cols-12 gap-3 px-2 text-xs font-bold uppercase tracking-wider text-slate-500">
                     <div className="col-span-3">Course Code</div>
                     <div className="col-span-4">Course Title</div>
                     <div className="col-span-2">Credits</div>
@@ -2389,7 +2449,7 @@ export default function App() {
                           <div className="grid grid-cols-1 sm:grid-cols-12 gap-2.5 sm:gap-3 items-center">
                             {/* Course Code */}
                             <div className="sm:col-span-3">
-                              <label className="sm:hidden text-[11px] font-bold text-slate-500 block mb-1">
+                              <label className="sm:hidden text-xs font-bold text-slate-500 block mb-1">
                                 Course #{index + 1} Code
                               </label>
                               <input
@@ -2399,13 +2459,13 @@ export default function App() {
                                   handleUpdateDraftRow(row.id, 'code', e.target.value)
                                 }
                                 placeholder="MATH 151"
-                                className="w-full px-3 py-2 rounded-lg bg-white border border-slate-300 text-sm font-semibold uppercase text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#1E3A8A]"
+                                className="w-full px-3 py-2 rounded-lg bg-white border border-slate-300 text-sm font-semibold uppercase text-[#082052] focus:outline-none focus:ring-2 focus:ring-[#082052]"
                               />
                             </div>
 
                             {/* Course Name */}
                             <div className="sm:col-span-4">
-                              <label className="sm:hidden text-[11px] font-bold text-slate-500 block mb-1">
+                              <label className="sm:hidden text-xs font-bold text-slate-500 block mb-1">
                                 Course Name
                               </label>
                               <input
@@ -2415,14 +2475,14 @@ export default function App() {
                                   handleUpdateDraftRow(row.id, 'name', e.target.value)
                                 }
                                 placeholder="Algebra & Trigonometry"
-                                className="w-full px-3 py-2 rounded-lg bg-white border border-slate-300 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#1E3A8A]"
+                                className="w-full px-3 py-2 rounded-lg bg-white border border-slate-300 text-sm text-[#082052] focus:outline-none focus:ring-2 focus:ring-[#082052]"
                               />
                             </div>
 
                             {/* Credits & Mark side-by-side on mobile */}
                             <div className="grid grid-cols-2 sm:contents gap-2.5">
                               <div className="sm:col-span-2">
-                                <label className="sm:hidden text-[11px] font-bold text-slate-500 block mb-1">
+                                <label className="sm:hidden text-xs font-bold text-slate-500 block mb-1">
                                   Credit Hours
                                 </label>
                                 <input
@@ -2437,13 +2497,13 @@ export default function App() {
                                   className={`w-full px-3 py-2 rounded-lg bg-white border text-sm font-bold tabular-nums focus:outline-none focus:ring-2 ${
                                     val.errors?.credit
                                       ? 'border-rose-500 focus:ring-rose-500 text-rose-700'
-                                      : 'border-slate-300 focus:ring-[#1E3A8A] text-slate-900'
+                                      : 'border-slate-300 focus:ring-[#082052] text-[#082052]'
                                   }`}
                                 />
                               </div>
 
                               <div className="sm:col-span-2">
-                                <label className="sm:hidden text-[11px] font-bold text-slate-500 block mb-1">
+                                <label className="sm:hidden text-xs font-bold text-slate-500 block mb-1">
                                   Mark (0–100)
                                 </label>
                                 <input
@@ -2459,7 +2519,7 @@ export default function App() {
                                   className={`w-full px-3 py-2 rounded-lg bg-white border text-sm font-bold tabular-nums focus:outline-none focus:ring-2 ${
                                     val.errors?.mark
                                       ? 'border-rose-500 focus:ring-rose-500 text-rose-700'
-                                      : 'border-slate-300 focus:ring-[#1E3A8A] text-slate-900'
+                                      : 'border-slate-300 focus:ring-[#082052] text-[#082052]'
                                   }`}
                                 />
                               </div>
@@ -2512,7 +2572,7 @@ export default function App() {
                     <button
                       type="button"
                       onClick={handleAddDraftRow}
-                      className="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-900 font-bold text-sm flex items-center gap-2 transition-colors"
+                      className="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-[#082052] font-bold text-sm flex items-center gap-2 transition-colors"
                     >
                       <Plus className="w-4 h-4" />
                       Add Course
@@ -2530,21 +2590,21 @@ export default function App() {
                 </div>
 
                 {/* Live Semester Summary Card */}
-                <div className="bg-[#0F172A] text-white rounded-2xl p-6 shadow-lg sticky top-20 space-y-6">
+                <div className="bg-[#082052] text-white rounded-2xl p-6 shadow-lg sticky top-20 space-y-6">
                   <div>
-                    <span className="text-xs font-bold uppercase tracking-wider text-amber-400">
+                    <span className="text-xs font-bold uppercase tracking-wider text-[#F8F0E5]">
                       Live Semester Result
                     </span>
-                    <h2 className="text-lg font-bold mt-0.5 truncate">
+                    <h2 className="text-base sm:text-lg font-semibold tracking-tight text-slate-900 mt-0.5 truncate">
                       {semesterLabel || 'Current Semester'}
                     </h2>
                   </div>
 
-                  <div className="p-5 rounded-2xl bg-[#1E3A8A]/70 border border-blue-700/60 text-center">
-                    <span className="text-xs uppercase tracking-wider text-blue-200 font-semibold">
+                  <div className="p-5 rounded-2xl bg-[#082052]/70 border border-[#F8F0E5]/30 text-center">
+                    <span className="text-xs uppercase tracking-wider text-[#F8F0E5] font-semibold">
                       Semester CWA
                     </span>
-                    <div className="mt-1 text-5xl font-extrabold tabular-nums tracking-tight text-white">
+                    <div className="mt-1 text-3xl sm:text-4xl font-extrabold tracking-tight tabular-nums text-white">
                       {draftMetrics.cwa !== null ? formatCWA(draftMetrics.cwa) : '0.00'}
                     </div>
                   </div>
@@ -2580,7 +2640,7 @@ export default function App() {
                   <button
                     type="button"
                     onClick={handleSaveDraftSemester}
-                    className="w-full py-3.5 px-5 rounded-xl bg-[#F59E0B] hover:bg-[#D97706] text-[#0F172A] font-extrabold text-sm flex items-center justify-center gap-2 shadow-md transition-colors"
+                    className="w-full py-3.5 px-5 rounded-xl bg-[#F8F0E5] hover:brightness-95 text-[#082052] font-extrabold text-sm flex items-center justify-center gap-2 shadow-md transition-colors"
                   >
                     <Save className="w-4.5 h-4.5" />
                     {editingSemesterId ? 'Update Saved Semester' : 'Save Semester to Record'}
@@ -2601,7 +2661,7 @@ export default function App() {
                     <Compass className="w-3.5 h-3.5" />
                     Continuing Student Quick Projector
                   </div>
-                  <h1 className="text-2xl font-extrabold text-slate-900">
+                  <h1 className="text-2xl sm:text-3xl font-bold tracking-tight leading-tight text-slate-900">
                     Next-Semester CWA Projector
                   </h1>
                   <p className="text-sm text-slate-600">
@@ -2617,10 +2677,10 @@ export default function App() {
                   <div className="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-xs space-y-4">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div>
-                        <span className="text-xs font-bold uppercase tracking-wider text-[#1E3A8A]">
+                        <span className="text-xs font-bold uppercase tracking-wider text-[#082052]">
                           Step 1 • Your Current Standing
                         </span>
-                        <h2 className="text-base font-bold text-slate-900">
+                        <h2 className="text-base sm:text-lg font-semibold tracking-tight text-slate-900">
                           Current Cumulative CWA &amp; Total Credit Hours
                         </h2>
                       </div>
@@ -2629,7 +2689,7 @@ export default function App() {
                         <button
                           type="button"
                           onClick={handleFillProjectorFromSaved}
-                          className="px-3 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-[#1E3A8A] text-xs font-bold transition-colors"
+                          className="px-3 py-1.5 rounded-xl bg-[#F8F0E5] hover:brightness-95 text-[#082052] text-xs font-bold transition-colors"
                         >
                           Fill from Saved Records ({formatCWA(cumulativeMetrics.cumulativeCwa)})
                         </button>
@@ -2653,7 +2713,7 @@ export default function App() {
                           value={projectorPriorCwa}
                           onChange={(e) => setProjectorPriorCwa(e.target.value)}
                           placeholder="e.g., 67.45"
-                          className="w-full px-4 py-3 rounded-xl border border-slate-300 text-lg font-extrabold tabular-nums text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#1E3A8A]"
+                          className="w-full px-4 py-3 rounded-xl border border-slate-300 text-lg font-extrabold tabular-nums text-[#082052] focus:outline-none focus:ring-2 focus:ring-[#082052]"
                         />
                       </div>
 
@@ -2672,7 +2732,7 @@ export default function App() {
                           value={projectorPriorCredits}
                           onChange={(e) => setProjectorPriorCredits(e.target.value)}
                           placeholder="e.g., 54"
-                          className="w-full px-4 py-3 rounded-xl border border-slate-300 text-lg font-extrabold tabular-nums text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#1E3A8A]"
+                          className="w-full px-4 py-3 rounded-xl border border-slate-300 text-lg font-extrabold tabular-nums text-[#082052] focus:outline-none focus:ring-2 focus:ring-[#082052]"
                         />
                       </div>
                     </div>
@@ -2696,10 +2756,10 @@ export default function App() {
                   <div className="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-xs space-y-5">
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                       <div>
-                        <span className="text-xs font-bold uppercase tracking-wider text-[#1E3A8A]">
+                        <span className="text-xs font-bold uppercase tracking-wider text-[#082052]">
                           Step 2 • New / Upcoming Semester
                         </span>
-                        <h2 className="text-base font-bold text-slate-900">
+                        <h2 className="text-base sm:text-lg font-semibold tracking-tight text-slate-900">
                           Enter Your Courses &amp; Expected Marks
                         </h2>
                       </div>
@@ -2735,12 +2795,12 @@ export default function App() {
                         value={projectorSemName}
                         onChange={(e) => setProjectorSemName(e.target.value)}
                         placeholder="e.g., Year 3 - Semester 1"
-                        className="w-full sm:max-w-md px-4 py-2 rounded-xl border border-slate-300 text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#1E3A8A]"
+                        className="w-full sm:max-w-md px-4 py-2 rounded-xl border border-slate-300 text-sm font-semibold text-[#082052] focus:outline-none focus:ring-2 focus:ring-[#082052]"
                       />
                     </div>
 
                     {/* Desktop Table Header */}
-                    <div className="hidden sm:grid sm:grid-cols-12 gap-3 px-2 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                    <div className="hidden sm:grid sm:grid-cols-12 gap-3 px-2 text-xs font-bold uppercase tracking-wider text-slate-500">
                       <div className="col-span-3">Course Code</div>
                       <div className="col-span-4">Course Title</div>
                       <div className="col-span-2">Credits</div>
@@ -2762,7 +2822,7 @@ export default function App() {
                           >
                             <div className="grid grid-cols-1 sm:grid-cols-12 gap-2.5 sm:gap-3 items-center">
                               <div className="sm:col-span-3">
-                                <label className="sm:hidden text-[11px] font-bold text-slate-500 block mb-1">
+                                <label className="sm:hidden text-xs font-bold text-slate-500 block mb-1">
                                   Course #{idx + 1} Code
                                 </label>
                                 <input
@@ -2772,12 +2832,12 @@ export default function App() {
                                     handleUpdateProjectorRow(row.id, 'code', e.target.value)
                                   }
                                   placeholder="CSM 351"
-                                  className="w-full px-3 py-2 rounded-lg bg-white border border-slate-300 text-sm font-semibold uppercase text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#1E3A8A]"
+                                  className="w-full px-3 py-2 rounded-lg bg-white border border-slate-300 text-sm font-semibold uppercase text-[#082052] focus:outline-none focus:ring-2 focus:ring-[#082052]"
                                 />
                               </div>
 
                               <div className="sm:col-span-4">
-                                <label className="sm:hidden text-[11px] font-bold text-slate-500 block mb-1">
+                                <label className="sm:hidden text-xs font-bold text-slate-500 block mb-1">
                                   Course Name
                                 </label>
                                 <input
@@ -2787,13 +2847,13 @@ export default function App() {
                                     handleUpdateProjectorRow(row.id, 'name', e.target.value)
                                   }
                                   placeholder="Operating Systems"
-                                  className="w-full px-3 py-2 rounded-lg bg-white border border-slate-300 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#1E3A8A]"
+                                  className="w-full px-3 py-2 rounded-lg bg-white border border-slate-300 text-sm text-[#082052] focus:outline-none focus:ring-2 focus:ring-[#082052]"
                                 />
                               </div>
 
                               <div className="grid grid-cols-2 sm:contents gap-2.5">
                                 <div className="sm:col-span-2">
-                                  <label className="sm:hidden text-[11px] font-bold text-slate-500 block mb-1">
+                                  <label className="sm:hidden text-xs font-bold text-slate-500 block mb-1">
                                     Credits
                                   </label>
                                   <input
@@ -2808,13 +2868,13 @@ export default function App() {
                                     className={`w-full px-3 py-2 rounded-lg bg-white border text-sm font-bold tabular-nums focus:outline-none focus:ring-2 ${
                                       val.errors?.credit
                                         ? 'border-rose-500 focus:ring-rose-500 text-rose-700'
-                                        : 'border-slate-300 focus:ring-[#1E3A8A] text-slate-900'
+                                        : 'border-slate-300 focus:ring-[#082052] text-[#082052]'
                                     }`}
                                   />
                                 </div>
 
                                 <div className="sm:col-span-2">
-                                  <label className="sm:hidden text-[11px] font-bold text-slate-500 block mb-1">
+                                  <label className="sm:hidden text-xs font-bold text-slate-500 block mb-1">
                                     Expected Mark
                                   </label>
                                   <input
@@ -2830,7 +2890,7 @@ export default function App() {
                                     className={`w-full px-3 py-2 rounded-lg bg-white border text-sm font-bold tabular-nums focus:outline-none focus:ring-2 ${
                                       val.errors?.mark
                                         ? 'border-rose-500 focus:ring-rose-500 text-rose-700'
-                                        : 'border-slate-300 focus:ring-[#1E3A8A] text-slate-900'
+                                        : 'border-slate-300 focus:ring-[#082052] text-[#082052]'
                                     }`}
                                   />
                                 </div>
@@ -2880,7 +2940,7 @@ export default function App() {
                       <button
                         type="button"
                         onClick={handleAddProjectorRow}
-                        className="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-900 font-bold text-sm flex items-center gap-2 transition-colors"
+                        className="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-[#082052] font-bold text-sm flex items-center gap-2 transition-colors"
                       >
                         <Plus className="w-4 h-4" />
                         Add Another Course
@@ -2905,12 +2965,12 @@ export default function App() {
                 </div>
 
                 {/* Right Column: Live Projected Cumulative CWA Result Card */}
-                <div className="bg-[#0F172A] text-white rounded-2xl p-6 shadow-xl sticky top-20 space-y-5">
+                <div className="bg-[#082052] text-white rounded-2xl p-6 shadow-xl sticky top-20 space-y-5">
                   <div>
-                    <span className="text-xs font-bold uppercase tracking-wider text-amber-400">
+                    <span className="text-xs font-bold uppercase tracking-wider text-[#F8F0E5]">
                       Projected Outcome
                     </span>
-                    <h2 className="text-lg font-bold mt-0.5">New Cumulative CWA</h2>
+                    <h2 className="text-base sm:text-lg font-semibold tracking-tight text-white mt-0.5">New Cumulative CWA</h2>
                   </div>
 
                   {!projectionResult.isValid ? (
@@ -2921,16 +2981,16 @@ export default function App() {
                   ) : (
                     <>
                       {/* Main Projected CWA Display */}
-                      <div className="p-5 rounded-2xl bg-gradient-to-br from-[#1E3A8A] to-slate-900 border border-blue-700/60 text-center">
-                        <span className="text-xs uppercase tracking-wider text-blue-200 font-semibold">
+                      <div className="p-5 rounded-2xl bg-gradient-to-br from-[#082052] to-slate-900 border border-[#F8F0E5]/30 text-center">
+                        <span className="text-xs uppercase tracking-wider text-[#F8F0E5] font-semibold">
                           Projected Cumulative CWA
                         </span>
                         <div className="mt-1 flex items-baseline gap-2">
                           <span
-                            className={`text-4xl sm:text-5xl font-extrabold tabular-nums ${
+                            className={`text-3xl sm:text-4xl font-extrabold tracking-tight tabular-nums ${
                               targetResult.requiredAverage > 100
                                 ? 'text-rose-400'
-                                : 'text-amber-400'
+                                : 'text-[#F8F0E5]'
                             }`}
                           >
                             {formatCWA(projectionResult.projectedCumulativeCwa)}
@@ -2993,7 +3053,7 @@ export default function App() {
                       <button
                         type="button"
                         onClick={handleSaveProjectedSemesterToRecords}
-                        className="w-full py-3.5 px-5 rounded-xl bg-[#F59E0B] hover:bg-[#D97706] text-[#0F172A] font-extrabold text-sm flex items-center justify-center gap-2 shadow-md transition-colors"
+                        className="w-full py-3.5 px-5 rounded-xl bg-[#F8F0E5] hover:brightness-95 text-[#082052] font-extrabold text-sm flex items-center justify-center gap-2 shadow-md transition-colors"
                       >
                         <Save className="w-4.5 h-4.5" />
                         Save New Semester to Transcript
@@ -3012,7 +3072,7 @@ export default function App() {
             <div className="space-y-6">
               <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                 <div>
-                  <h1 className="text-2xl font-extrabold text-slate-900">
+                  <h1 className="text-2xl sm:text-3xl font-bold tracking-tight leading-tight text-slate-900">
                     Cumulative CWA &amp; Academic Transcript
                   </h1>
                   <p className="text-sm text-slate-600">
@@ -3024,7 +3084,7 @@ export default function App() {
                     handleClearDraftForm();
                     setActiveTab('calculator');
                   }}
-                  className="px-4 py-2.5 rounded-xl bg-[#1E3A8A] hover:bg-[#0F172A] text-white font-bold text-sm flex items-center gap-2 self-start"
+                  className="px-4 py-2.5 rounded-xl bg-[#082052] hover:brightness-110 text-white font-bold text-sm flex items-center gap-2 self-start"
                 >
                   <Plus className="w-4 h-4" />
                   Add New Semester
@@ -3033,17 +3093,17 @@ export default function App() {
 
               {/* Overall Cumulative Banner + Credit-Weighting Comparison */}
               <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                <div className="lg:col-span-2 bg-gradient-to-br from-[#0F172A] to-[#1E3A8A] text-white rounded-2xl p-6 shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+                <div className="lg:col-span-2 bg-gradient-to-br from-[#082052] to-[#082052] text-white rounded-2xl p-6 shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-6">
                   <div>
-                    <span className="text-xs font-bold uppercase tracking-wider text-[#1E3A8A]">
+                    <span className="text-xs font-bold uppercase tracking-wider text-[#F8F0E5]">
                       Official Credit-Weighted Cumulative CWA
                     </span>
-                    <div className="mt-2 text-5xl font-extrabold tabular-nums tracking-tight">
+                    <div className="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight tabular-nums">
                       {cumulativeMetrics.cumulativeCwa !== null
                         ? formatCWA(cumulativeMetrics.cumulativeCwa)
                         : '0.00'}
                     </div>
-                    <p className="mt-2 text-xs text-blue-200 tabular-nums">
+                    <p className="mt-2 text-xs text-[#F8F0E5] tabular-nums">
                       Σ Weighted Marks ({cumulativeMetrics.cumulativeWeightedMarks.toFixed(2)}) ÷ Σ
                       Credit Hours ({cumulativeMetrics.cumulativeCredits})
                     </p>
@@ -3051,18 +3111,18 @@ export default function App() {
 
                   <div className="grid grid-cols-2 gap-3 shrink-0">
                     <div className="p-3.5 rounded-xl bg-white/10 border border-white/15">
-                      <span className="text-[11px] uppercase text-slate-400 font-semibold block">
+                      <span className="text-xs uppercase text-slate-400 font-semibold block">
                         Semesters
                       </span>
-                      <span className="text-xl font-extrabold tabular-nums text-slate-200">
+                      <span className="text-xl sm:text-2xl font-bold tracking-tight tabular-nums text-slate-200">
                         {cumulativeMetrics.completedSemestersCount}
                       </span>
                     </div>
                     <div className="p-3.5 rounded-xl bg-white/10 border border-white/15">
-                      <span className="text-[11px] uppercase text-slate-400 font-semibold block">
+                      <span className="text-xs uppercase text-slate-400 font-semibold block">
                         Total Credits
                       </span>
-                      <span className="text-xl font-extrabold tabular-nums text-slate-200">
+                      <span className="text-xl sm:text-2xl font-bold tracking-tight tabular-nums text-slate-200">
                         {cumulativeMetrics.cumulativeCredits}
                       </span>
                     </div>
@@ -3078,21 +3138,21 @@ export default function App() {
                     </div>
                     <div className="mt-3 flex items-baseline justify-between">
                       <div>
-                        <span className="text-xs text-slate-500 block">True KNUST CWA</span>
-                        <span className="text-xl font-extrabold text-[#1E3A8A] tabular-nums">
+                        <span className="text-xs text-slate-500 block">Credit-Weighted Average</span>
+                        <span className="text-xl sm:text-2xl font-bold tracking-tight tabular-nums text-[#082052]">
                           {formatCWA(cumulativeMetrics.cumulativeCwa)}
                         </span>
                       </div>
                       <div className="text-right">
                         <span className="text-xs text-slate-500 block">Unweighted Sem Avg</span>
-                        <span className="text-xl font-bold text-slate-400 tabular-nums line-through">
+                        <span className="text-xl sm:text-2xl font-bold tracking-tight tabular-nums text-slate-400 line-through">
                           {formatCWA(cumulativeMetrics.unweightedAverageOfSemesters)}
                         </span>
                       </div>
                     </div>
                   </div>
                   <p className="mt-3 text-xs text-slate-600 leading-relaxed">
-                    Semesters with higher credit loads carry greater mathematical weight toward your final KNUST CWA.
+                    Semesters with higher credit loads carry greater mathematical weight toward your final CWA.
                   </p>
                 </div>
               </div>
@@ -3101,14 +3161,14 @@ export default function App() {
               {cumulativeMetrics.semesterBreakdown.length === 0 ? (
                 <div className="bg-white rounded-2xl p-12 border border-slate-200 text-center">
                   <Layers className="w-10 h-10 text-slate-300 mx-auto mb-3" />
-                  <h2 className="text-lg font-bold text-slate-900">No Saved Semesters</h2>
+                  <h2 className="text-base sm:text-lg font-semibold tracking-tight text-slate-900">No Saved Semesters</h2>
                   <p className="text-sm text-slate-500 mt-1 max-w-md mx-auto">
                     Use the Semester Calculator to compute and save your first semester, or load a sample transcript to explore.
                   </p>
                   <div className="mt-5 flex items-center justify-center gap-3">
                     <button
                       onClick={() => setActiveTab('calculator')}
-                      className="px-5 py-2.5 rounded-xl bg-[#1E3A8A] text-white text-sm font-bold"
+                      className="px-5 py-2.5 rounded-xl bg-[#082052] text-white text-sm font-bold"
                     >
                       Go to Calculator
                     </button>
@@ -3144,7 +3204,7 @@ export default function App() {
                               )}
                             </div>
                             <div>
-                              <h3 className="text-base sm:text-lg font-bold text-slate-900">
+                              <h3 className="text-base sm:text-lg font-semibold tracking-tight text-slate-900">
                                 {sem.name}
                               </h3>
                               <p className="text-xs text-slate-500 tabular-nums">
@@ -3156,16 +3216,16 @@ export default function App() {
 
                           <div className="flex items-center gap-4 sm:gap-6">
                             <div className="text-right">
-                              <span className="text-[11px] uppercase font-bold text-slate-400 block">
+                              <span className="text-xs uppercase font-bold text-slate-400 block">
                                 Semester CWA
                               </span>
-                              <span className="text-xl font-extrabold text-[#1E3A8A] tabular-nums">
+                              <span className="text-xl sm:text-2xl font-bold tracking-tight tabular-nums text-[#082052]">
                                 {formatCWA(sem.metrics.cwa)}
                               </span>
                             </div>
 
                             <div className="text-right hidden sm:block">
-                              <span className="text-[11px] uppercase font-bold text-slate-400 block">
+                              <span className="text-xs uppercase font-bold text-slate-400 block">
                                 Running Cum.
                               </span>
                               <span className="text-base font-bold text-slate-700 tabular-nums">
@@ -3178,7 +3238,7 @@ export default function App() {
                                 type="button"
                                 onClick={() => handleLoadSemesterIntoCalculator(sem)}
                                 title="Open in Calculator"
-                                className="p-2 rounded-lg text-slate-500 hover:text-[#1E3A8A] hover:bg-blue-50 transition-colors"
+                                className="p-2 rounded-lg text-slate-500 hover:text-[#082052] hover:bg-[#F8F0E5] transition-colors"
                               >
                                 <Edit3 className="w-4.5 h-4.5" />
                               </button>
@@ -3200,7 +3260,7 @@ export default function App() {
                             <div className="overflow-x-auto">
                               <table className="w-full text-left border-collapse min-w-[540px]">
                                 <thead>
-                                  <tr className="text-[11px] font-bold uppercase tracking-wider text-slate-500 border-b border-slate-200">
+                                  <tr className="text-xs font-bold uppercase tracking-wider text-slate-500 border-b border-slate-200">
                                     <th className="pb-2 pr-3">Code</th>
                                     <th className="pb-2 pr-3">Course Name</th>
                                     <th className="pb-2 pr-3 w-24">Credits</th>
@@ -3339,7 +3399,7 @@ export default function App() {
           {activeTab === 'tracker' && (
             <div className="space-y-6">
               <div>
-                <h1 className="text-2xl font-extrabold text-slate-900">
+                <h1 className="text-2xl sm:text-3xl font-bold tracking-tight leading-tight text-slate-900">
                   Academic Performance Tracker
                 </h1>
                 <p className="text-sm text-slate-600">
@@ -3350,14 +3410,14 @@ export default function App() {
               {chartData.length === 0 ? (
                 <div className="bg-white rounded-2xl p-12 border border-slate-200 text-center">
                   <TrendingUp className="w-10 h-10 text-slate-300 mx-auto mb-3" />
-                  <h2 className="text-lg font-bold text-slate-900">No Academic History to Plot</h2>
+                  <h2 className="text-base sm:text-lg font-semibold tracking-tight text-slate-900">No Academic History to Plot</h2>
                   <p className="text-sm text-slate-500 mt-1 max-w-md mx-auto">
-                    Record your semesters in the Calculator or load a sample KNUST transcript to view interactive performance charts.
+                    Record your semesters in the Calculator or load a sample academic transcript to view interactive performance charts.
                   </p>
                   <div className="mt-5 flex items-center justify-center gap-3">
                     <button
                       onClick={() => setActiveTab('calculator')}
-                      className="px-5 py-2.5 rounded-xl bg-[#1E3A8A] text-white text-sm font-bold"
+                      className="px-5 py-2.5 rounded-xl bg-[#082052] text-white text-sm font-bold"
                     >
                       Enter Semester Marks
                     </button>
@@ -3375,7 +3435,7 @@ export default function App() {
                   <div className="bg-white rounded-2xl p-6 border border-slate-200 shadow-xs">
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
                       <div>
-                        <h2 className="text-base font-bold text-slate-900">
+                        <h2 className="text-base sm:text-lg font-semibold tracking-tight text-slate-900">
                           Semester CWA vs. Cumulative CWA Trajectory
                         </h2>
                         <p className="text-xs text-slate-500">
@@ -3387,8 +3447,8 @@ export default function App() {
                           <span className="w-3 h-3 rounded-full bg-[#0284C7]" />
                           Semester CWA
                         </span>
-                        <span className="flex items-center gap-1.5 text-[#1E3A8A]">
-                          <span className="w-3 h-3 rounded-full bg-[#1E3A8A]" />
+                        <span className="flex items-center gap-1.5 text-[#082052]">
+                          <span className="w-3 h-3 rounded-full bg-[#082052]" />
                           Cumulative CWA
                         </span>
                       </div>
@@ -3402,8 +3462,8 @@ export default function App() {
                         >
                           <defs>
                             <linearGradient id="cumFill" x1="0" y1="0" x2="0" y2="1">
-                              <stop offset="5%" stopColor="#1E3A8A" stopOpacity={0.18} />
-                              <stop offset="95%" stopColor="#1E3A8A" stopOpacity={0.0} />
+                              <stop offset="5%" stopColor="#082052" stopOpacity={0.18} />
+                              <stop offset="95%" stopColor="#082052" stopOpacity={0.0} />
                             </linearGradient>
                           </defs>
                           <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
@@ -3418,13 +3478,13 @@ export default function App() {
                           />
                           <Tooltip
                             contentStyle={{
-                              backgroundColor: '#0F172A',
-                              color: '#F8FAFC',
+                              backgroundColor: '#082052',
+                              color: '#F8F0E5',
                               borderRadius: '12px',
                               border: 'none',
                               fontSize: '12px'
                             }}
-                            itemStyle={{ color: '#F8FAFC' }}
+                            itemStyle={{ color: '#F8F0E5' }}
                           />
                           <Area
                             type="monotone"
@@ -3445,9 +3505,9 @@ export default function App() {
                             type="monotone"
                             dataKey="cumulativeCwa"
                             name="Cumulative CWA"
-                            stroke="#1E3A8A"
+                            stroke="#082052"
                             strokeWidth={3.5}
-                            dot={{ r: 6, fill: '#F59E0B', stroke: '#1E3A8A', strokeWidth: 2 }}
+                            dot={{ r: 6, fill: '#F8F0E5', stroke: '#082052', strokeWidth: 2 }}
                             activeDot={{ r: 8 }}
                           />
                         </ComposedChart>
@@ -3458,14 +3518,14 @@ export default function App() {
                   {/* Semester-by-Semester Breakdown Table */}
                   <div className="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
                     <div className="p-5 border-b border-slate-200">
-                      <h2 className="text-base font-bold text-slate-900">
+                      <h2 className="text-base sm:text-lg font-semibold tracking-tight text-slate-900">
                         Semester-by-Semester Progression Breakdown
                       </h2>
                     </div>
                     <div className="overflow-x-auto">
                       <table className="w-full text-left border-collapse min-w-[680px]">
                         <thead>
-                          <tr className="bg-slate-50 text-[11px] font-bold uppercase tracking-wider text-slate-500 border-b border-slate-200">
+                          <tr className="bg-slate-50 text-xs font-bold uppercase tracking-wider text-slate-500 border-b border-slate-200">
                             <th className="py-3.5 px-4">Semester</th>
                             <th className="py-3.5 px-4 text-right">Courses</th>
                             <th className="py-3.5 px-4 text-right">Credits</th>
@@ -3478,7 +3538,7 @@ export default function App() {
                         <tbody className="divide-y divide-slate-200">
                           {cumulativeMetrics.semesterBreakdown.map((sem) => (
                             <tr key={sem.id} className="hover:bg-slate-50/80">
-                              <td className="py-3.5 px-4 font-bold text-slate-900">{sem.name}</td>
+                              <td className="py-3.5 px-4 font-bold text-[#082052]">{sem.name}</td>
                               <td className="py-3.5 px-4 text-right tabular-nums text-slate-600">
                                 {sem.metrics.validCourseCount}
                               </td>
@@ -3508,7 +3568,7 @@ export default function App() {
                                   <span className="text-slate-500 text-xs font-semibold">0.00</span>
                                 )}
                               </td>
-                              <td className="py-3.5 px-4 text-right tabular-nums font-extrabold text-[#1E3A8A]">
+                              <td className="py-3.5 px-4 text-right tabular-nums font-extrabold text-[#082052]">
                                                                {formatCWA(sem.runningCumulativeCwa)}
                               </td>
                             </tr>
@@ -3528,7 +3588,7 @@ export default function App() {
           {activeTab === 'target' && (
             <div className="space-y-6">
               <div>
-                <h1 className="text-2xl font-extrabold text-slate-900">CWA Target Calculator</h1>
+                <h1 className="text-2xl sm:text-3xl font-bold tracking-tight leading-tight text-slate-900">CWA Target Calculator</h1>
                 <p className="text-sm text-slate-600">
                   Determine the exact weighted average mark needed in your upcoming semester to achieve your target Cumulative CWA.
                 </p>
@@ -3538,7 +3598,7 @@ export default function App() {
                 {/* Input Form */}
                 <div className="lg:col-span-6 bg-white rounded-2xl p-6 border border-slate-200 shadow-xs space-y-4">
                   <div className="flex items-center justify-between">
-                    <h2 className="text-base font-bold text-slate-900">Academic Parameters</h2>
+                    <h2 className="text-base sm:text-lg font-semibold tracking-tight text-slate-900">Academic Parameters</h2>
                     {cumulativeMetrics.cumulativeCwa !== null && (
                       <button
                         type="button"
@@ -3551,7 +3611,7 @@ export default function App() {
                           }));
                           showToast('Synced with your saved transcript.', 'info');
                         }}
-                        className="text-xs font-bold text-[#1E3A8A] hover:underline"
+                        className="text-xs font-bold text-[#082052] hover:underline"
                       >
                         Sync Saved Record
                       </button>
@@ -3573,7 +3633,7 @@ export default function App() {
                         setTargetInputs((p) => ({ ...p, currentCwa: e.target.value }));
                       }}
                       placeholder="e.g., 65.50"
-                      className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-base font-bold tabular-nums text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#1E3A8A]"
+                      className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-base font-bold tabular-nums text-[#082052] focus:outline-none focus:ring-2 focus:ring-[#082052]"
                     />
                   </div>
 
@@ -3591,7 +3651,7 @@ export default function App() {
                         setTargetInputs((p) => ({ ...p, completedCredits: e.target.value }));
                       }}
                       placeholder="e.g., 45"
-                      className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-base font-bold tabular-nums text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#1E3A8A]"
+                      className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-base font-bold tabular-nums text-[#082052] focus:outline-none focus:ring-2 focus:ring-[#082052]"
                     />
                   </div>
 
@@ -3608,7 +3668,7 @@ export default function App() {
                         setTargetInputs((p) => ({ ...p, upcomingCredits: e.target.value }))
                       }
                       placeholder="e.g., 18"
-                      className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-base font-bold tabular-nums text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#1E3A8A]"
+                      className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-base font-bold tabular-nums text-[#082052] focus:outline-none focus:ring-2 focus:ring-[#082052]"
                     />
                   </div>
 
@@ -3626,14 +3686,14 @@ export default function App() {
                         setTargetInputs((p) => ({ ...p, targetCwa: e.target.value }))
                       }
                       placeholder="e.g., 70.00"
-                      className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-base font-bold tabular-nums text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#1E3A8A]"
+                      className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-base font-bold tabular-nums text-[#082052] focus:outline-none focus:ring-2 focus:ring-[#082052]"
                     />
                   </div>
                 </div>
 
                 {/* Target Output Card */}
                 <div className="lg:col-span-6 bg-white rounded-2xl p-6 border border-slate-200 shadow-xs space-y-5">
-                  <h2 className="text-base font-bold text-slate-900">Projection Analysis</h2>
+                  <h2 className="text-base sm:text-lg font-semibold tracking-tight text-slate-900">Projection Analysis</h2>
 
                   {!targetResult.isValid ? (
                     <div className="p-6 rounded-2xl bg-slate-50 border border-slate-200 text-sm text-slate-600">
@@ -3670,16 +3730,16 @@ export default function App() {
                       </div>
 
                       {/* Main Metric Box */}
-                      <div className="p-6 rounded-2xl bg-[#0F172A] text-white">
+                      <div className="p-6 rounded-2xl bg-[#082052] text-white">
                         <span className="text-xs uppercase tracking-wider text-slate-400 font-semibold">
                           Required Next Semester Average
                         </span>
                         <div className="mt-1 flex items-baseline gap-2">
                           <span
-                            className={`text-4xl sm:text-5xl font-extrabold tabular-nums ${
+                            className={`text-3xl sm:text-4xl font-extrabold tracking-tight tabular-nums ${
                               targetResult.requiredAverage > 100
                                 ? 'text-rose-400'
-                                : 'text-amber-400'
+                                : 'text-[#F8F0E5]'
                             }`}
                           >
                             {targetResult.requiredAverage.toFixed(2)}
@@ -3695,7 +3755,7 @@ export default function App() {
                                 targetResult.requiredAverage > 100
                                   ? 'bg-rose-500'
                                   : targetResult.requiredAverage >= 85
-                                  ? 'bg-amber-400'
+                                  ? 'bg-[#F8F0E5]'
                                   : 'bg-emerald-400'
                               }`}
                               style={{
@@ -3754,7 +3814,7 @@ export default function App() {
             <div className="space-y-6">
               <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                 <div>
-                  <h1 className="text-2xl font-extrabold text-slate-900">
+                  <h1 className="text-2xl sm:text-3xl font-bold tracking-tight leading-tight text-slate-900">
                     What-If Grade Simulator
                   </h1>
                   <p className="text-sm text-slate-600">
@@ -3766,14 +3826,14 @@ export default function App() {
               {sandboxSemesters.length === 0 ? (
                 <div className="bg-white rounded-2xl p-12 border border-slate-200 text-center">
                   <Sliders className="w-10 h-10 text-slate-300 mx-auto mb-3" />
-                  <h2 className="text-lg font-bold text-slate-900">No Courses Available to Simulate</h2>
+                  <h2 className="text-base sm:text-lg font-semibold tracking-tight text-slate-900">No Courses Available to Simulate</h2>
                   <p className="text-sm text-slate-500 mt-1 max-w-md mx-auto">
                     Save at least one semester first—or load the sample transcript—to run non-destructive What-If scenarios.
                   </p>
                   <div className="mt-5 flex items-center justify-center gap-3">
                     <button
                       onClick={() => setActiveTab('calculator')}
-                      className="px-5 py-2.5 rounded-xl bg-[#1E3A8A] text-white text-sm font-bold"
+                      className="px-5 py-2.5 rounded-xl bg-[#082052] text-white text-sm font-bold"
                     >
                       Add Semester Courses
                     </button>
@@ -3788,11 +3848,11 @@ export default function App() {
               ) : (
                 <>
                   {/* Sticky Comparison Bar */}
-                  <div className="sticky top-16 md:top-4 z-20 rounded-2xl bg-[#0F172A] text-white p-4 sm:p-5 shadow-xl border border-slate-700">
+                  <div className="sticky top-16 md:top-4 z-20 rounded-2xl bg-[#082052] text-white p-4 sm:p-5 shadow-xl border border-slate-700">
                     <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                       <div className="grid grid-cols-3 gap-4 sm:gap-8">
                         <div>
-                          <span className="text-[11px] uppercase text-slate-400 font-semibold block">
+                          <span className="text-xs uppercase text-slate-400 font-semibold block">
                             Official Saved CWA
                           </span>
                           <span className="text-xl sm:text-2xl font-bold tabular-nums text-slate-200">
@@ -3801,16 +3861,16 @@ export default function App() {
                         </div>
 
                         <div>
-                          <span className="text-[11px] uppercase text-amber-400 font-semibold block">
+                          <span className="text-xs uppercase text-[#F8F0E5] font-semibold block">
                             Simulated CWA
                           </span>
-                          <span className="text-2xl sm:text-3xl font-extrabold tabular-nums text-white">
+                          <span className="text-3xl sm:text-4xl font-extrabold tracking-tight tabular-nums text-white">
                             {formatCWA(sandboxMetrics.cumulativeCwa)}
                           </span>
                         </div>
 
                         <div>
-                          <span className="text-[11px] uppercase text-slate-400 font-semibold block">
+                          <span className="text-xs uppercase text-slate-400 font-semibold block">
                             Net Change
                           </span>
                           {(() => {
@@ -3819,7 +3879,7 @@ export default function App() {
                               (cumulativeMetrics.cumulativeCwa || 0);
                             return (
                               <span
-                                className={`text-xl sm:text-2xl font-extrabold tabular-nums ${
+                                className={`text-xl sm:text-2xl font-bold tracking-tight tabular-nums ${
                                   diff > 0
                                     ? 'text-emerald-400'
                                     : diff < 0
@@ -3846,7 +3906,7 @@ export default function App() {
                         <button
                           type="button"
                           onClick={handleSandboxBoostLowest}
-                          className="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-amber-300 transition-colors"
+                          className="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-[#F8F0E5] transition-colors"
                         >
                           +10 Lowest 3
                         </button>
@@ -3862,7 +3922,7 @@ export default function App() {
                         <button
                           type="button"
                           onClick={handleCommitSandboxToRecords}
-                          className="px-3.5 py-2 rounded-xl bg-[#F59E0B] hover:bg-[#D97706] text-[#0F172A] text-xs font-extrabold transition-colors"
+                          className="px-3.5 py-2 rounded-xl bg-[#F8F0E5] hover:brightness-95 text-[#082052] text-xs font-extrabold transition-colors"
                         >
                           Save to Official
                         </button>
@@ -3881,16 +3941,16 @@ export default function App() {
                         >
                           <div className="flex items-center justify-between border-b border-slate-100 pb-3">
                             <div>
-                              <h3 className="text-base font-bold text-slate-900">{sem.name}</h3>
+                              <h3 className="text-base sm:text-lg font-semibold tracking-tight text-slate-900">{sem.name}</h3>
                               <p className="text-xs text-slate-500 tabular-nums">
                                 {simSemMetrics.totalCredits} Credit Hours
                               </p>
                             </div>
                             <div className="text-right">
-                              <span className="text-[11px] uppercase font-bold text-slate-400 block">
+                              <span className="text-xs uppercase font-bold text-slate-400 block">
                                 Simulated Sem CWA
                               </span>
-                              <span className="text-lg font-extrabold text-[#1E3A8A] tabular-nums">
+                              <span className="text-lg font-extrabold text-[#082052] tabular-nums">
                                 {formatCWA(simSemMetrics.cwa)}
                               </span>
                             </div>
@@ -3911,14 +3971,14 @@ export default function App() {
                                 >
                                   <div className="flex items-center justify-between gap-2">
                                     <div className="min-w-0">
-                                      <span className="text-xs font-bold text-[#1E3A8A] mr-2">
+                                      <span className="text-xs font-bold text-[#082052] mr-2">
                                         {course.code}
                                       </span>
                                       <span className="text-xs font-medium text-slate-700 truncate">
                                         {course.name}
                                       </span>
                                     </div>
-                                    <span className="text-[11px] font-bold px-2 py-0.5 rounded-md bg-white border border-slate-200 text-slate-600 shrink-0 tabular-nums">
+                                    <span className="text-xs font-bold px-2 py-0.5 rounded-md bg-white border border-slate-200 text-slate-600 shrink-0 tabular-nums">
                                       {course.credit} Cr
                                     </span>
                                   </div>
@@ -3937,7 +3997,7 @@ export default function App() {
                                           Number(e.target.value)
                                         )
                                       }
-                                      className="flex-1 accent-[#1E3A8A] cursor-pointer"
+                                      className="flex-1 accent-[#082052] cursor-pointer"
                                     />
                                     <input
                                       type="number"
@@ -3952,7 +4012,7 @@ export default function App() {
                                     />
                                   </div>
 
-                                  <div className="flex items-center justify-between text-[11px] text-slate-500 tabular-nums">
+                                  <div className="flex items-center justify-between text-xs text-slate-500 tabular-nums">
                                     <span>Original: {origMark.toFixed(1)}</span>
                                     {Math.abs(markDelta) > 0.01 && (
                                       <span
@@ -3983,7 +4043,7 @@ export default function App() {
           {activeTab === 'settings' && (
             <div className="space-y-6">
               <div>
-                <h1 className="text-2xl font-extrabold text-slate-900">
+                <h1 className="text-2xl sm:text-3xl font-bold tracking-tight leading-tight text-slate-900">
                   Settings, Export &amp; Engine Verification
                 </h1>
                 <p className="text-sm text-slate-600">
@@ -3993,7 +4053,7 @@ export default function App() {
 
               {/* 1. Data Export & Backup Management */}
               <div className="bg-white rounded-2xl p-6 border border-slate-200 shadow-xs space-y-4">
-                <h2 className="text-base font-bold text-slate-900">
+                <h2 className="text-base sm:text-lg font-semibold tracking-tight text-slate-900">
                   Academic Records &amp; Reporting
                 </h2>
                 <p className="text-xs text-slate-600">
@@ -4004,7 +4064,7 @@ export default function App() {
                   <button
                     type="button"
                     onClick={handleExportCSV}
-                    className="p-3.5 rounded-xl bg-[#1E3A8A] hover:bg-[#0F172A] text-white text-xs font-bold flex items-center justify-center gap-2 transition-colors"
+                    className="p-3.5 rounded-xl bg-[#082052] hover:brightness-110 text-white text-xs font-bold flex items-center justify-center gap-2 transition-colors"
                   >
                     <FileSpreadsheet className="w-4 h-4" />
                     Export CSV Transcript
@@ -4022,7 +4082,7 @@ export default function App() {
                   <button
                     type="button"
                     onClick={handleExportJSON}
-                    className="p-3.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-900 text-xs font-bold flex items-center justify-center gap-2 transition-colors"
+                    className="p-3.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-[#082052] text-xs font-bold flex items-center justify-center gap-2 transition-colors"
                   >
                     <Download className="w-4 h-4" />
                     Export JSON Backup
@@ -4031,7 +4091,7 @@ export default function App() {
                   <button
                     type="button"
                     onClick={() => fileInputRef.current?.click()}
-                    className="p-3.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-900 text-xs font-bold flex items-center justify-center gap-2 transition-colors"
+                    className="p-3.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-[#082052] text-xs font-bold flex items-center justify-center gap-2 transition-colors"
                   >
                     <Upload className="w-4 h-4" />
                     Import JSON Backup
@@ -4044,7 +4104,7 @@ export default function App() {
                     className="hidden"
                   />
                 </div>
-                <p className="text-[11px] text-slate-500">
+                <p className="text-xs text-slate-500">
                   Choose “Save as PDF” in the browser print dialog to download this formatted report.
                 </p>
 
@@ -4054,7 +4114,7 @@ export default function App() {
                     onClick={handleLoadSampleTranscript}
                     className="px-4 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 text-xs font-bold transition-colors"
                   >
-                    Load Sample KNUST Transcript
+                    Load Sample Transcript
                   </button>
 
                   <button
@@ -4072,11 +4132,11 @@ export default function App() {
               <div className="bg-white rounded-2xl p-6 border border-slate-200 shadow-xs space-y-4">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div>
-                    <h2 className="text-base font-bold text-slate-900">
+                    <h2 className="text-base sm:text-lg font-semibold tracking-tight text-slate-900">
                       Custom Classification Thresholds (Optional)
                     </h2>
                     <p className="text-xs text-slate-600 mt-0.5">
-                      CWA calculation is strictly distinct from degree classification. Official KNUST degree classifications are governed by KNUST Academic Board / Faculty handbooks and may vary by programme.
+                      CWA calculation is strictly distinct from degree classification. Official degree classifications follow your institution's academic regulations and may vary by programme.
                     </p>
                   </div>
 
@@ -4085,7 +4145,7 @@ export default function App() {
                       type="checkbox"
                       checked={showClassificationOnDashboard}
                       onChange={(e) => setShowClassificationOnDashboard(e.target.checked)}
-                      className="w-4 h-4 rounded accent-[#1E3A8A]"
+                      className="w-4 h-4 rounded accent-[#082052]"
                     />
                     <span className="text-xs font-bold text-slate-700">
                       Show Badge on Dashboard
@@ -4160,7 +4220,7 @@ export default function App() {
                   <div>
                     <div className="flex items-center gap-2">
                       <ShieldCheck className="w-5 h-5 text-emerald-600" />
-                      <h2 className="text-base font-bold text-slate-900">
+                      <h2 className="text-base sm:text-lg font-semibold tracking-tight text-slate-900">
                         Mathematical Engine Verification Suite (14 Automated Tests)
                       </h2>
                     </div>
@@ -4203,9 +4263,9 @@ export default function App() {
                         {testResults.map((t) => (
                           <tr key={t.id}>
                             <td className="py-2.5 px-3 font-mono text-slate-500">{t.id}</td>
-                            <td className="py-2.5 px-3 font-semibold text-slate-900">{t.name}</td>
+                            <td className="py-2.5 px-3 font-semibold text-[#082052]">{t.name}</td>
                             <td className="py-2.5 px-3 font-mono text-slate-600">{t.expected}</td>
-                            <td className="py-2.5 px-3 font-mono font-bold text-slate-900">
+                            <td className="py-2.5 px-3 font-mono font-bold text-[#082052]">
                               {t.actual}
                             </td>
                             <td className="py-2.5 px-3 text-right">
@@ -4232,34 +4292,6 @@ export default function App() {
           )}
         </div>
       </main>
-
-      {/* ====================================================================
-          MOBILE BOTTOM NAVIGATION BAR
-         ==================================================================== */}
-      <nav
-        aria-label="Mobile Navigation"
-        className="no-print md:hidden fixed bottom-0 inset-x-0 z-30 bg-white border-t border-slate-200 px-1 py-1.5 flex items-center justify-around shadow-lg"
-      >
-        {navItems.slice(0, 7).map((item) => {
-          const Icon = item.icon;
-          const active = activeTab === item.id;
-          return (
-            <button
-              key={item.id}
-              onClick={() => setActiveTab(item.id)}
-              aria-label={item.label}
-              className={`flex flex-1 min-w-0 flex-col items-center justify-center py-1 px-0.5 rounded-xl transition-colors ${
-                active ? 'text-[#1E3A8A] bg-blue-50/90' : 'text-slate-500 hover:text-slate-800'
-              }`}
-            >
-              <Icon className={`w-4.5 h-4.5 ${active ? 'text-[#1E3A8A]' : 'text-slate-400'}`} />
-              <span className="w-full text-center text-[9.5px] font-bold mt-0.5 truncate">
-                {item.shortLabel}
-              </span>
-            </button>
-          );
-        })}
-      </nav>
 
       {/* Toast & Confirmation Dialog */}
       <ToastBanner toast={toast} onDismiss={() => setToast(null)} />
